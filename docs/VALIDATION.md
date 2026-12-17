@@ -51,3 +51,9 @@ An attempted TypeScript 7.0.2 upgrade caused an unsupported-compiler diagnostic 
 Codex CLI 0.178.0 starts successfully. An initial read-only non-interactive turn received the root instructions, but its file reads failed because human approval was unavailable. A resumed read-only turn using automatic approval review successfully read the manifest. The model was asked only to report its scope and configuration. This smoke test supplies no feature-implementation or productivity result.
 
 The architecture-audit skill passed the bundled skill validator. Workflow YAML and the inactive hook example parsed successfully. Live hook trust and event execution remain client-specific setup checks described in the [evaluation protocol](ai/AGENT_EVALUATION.md). The browser feature and stale-response tasks require a selected product fixture.
+
+The maintenance candidate passed the full foundation gate on GitHub's ubuntu-24.04 and windows-2025 runners, along with CodeQL analysis. Main protection requires PRs, resolved conversations, and the verify/codeql checks, including for administrators. Zero external approvals are required for this single-maintainer repository. Dependabot automated security fixes are enabled.
+
+A temporary PR introduced one string-to-number assignment error. Both platform gates failed with TS2322, the aggregate verify job failed, and GitHub reported mergeStateStatus BLOCKED. The PR was closed without merging and its remote branch removed. [Blocked negative test](https://github.com/AfonsoNG03/ai-native-development-starter-kit/pull/2) · [Maintenance PR](https://github.com/AfonsoNG03/ai-native-development-starter-kit/pull/1)
+
+The 47-file ZIP was extracted into a clean temporary directory. Node 24.24.0 and npm 12.0.2 installed its locked dependencies and passed all 12 tests and the complete gate. The extracted installer passed preview, application, repeated application, license retention and source-hash validation.

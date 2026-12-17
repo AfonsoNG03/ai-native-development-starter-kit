@@ -2,6 +2,8 @@
 
 Use this guide for a new screen or a meaningful interaction change. Start with the user's task, information they need, success signal and likely recovery. A screen acceptance example should name the actor, starting state, action and observable result. Compare alternative navigation or interaction designs when the choice affects the task substantially.
 
+For substantial UI work, record the existing screen or approved reference, token source, interaction states and relevant platform differences in the feature brief before implementation. Use the actual product's established patterns as design context. If a baseline is missing, choose a small reversible convention and record it for review. Resolve conflicting references with the product owner before treating either as accepted. Share business rules and semantic tokens where useful, while keeping platform-specific components when their interactions differ.
+
 ## Design and implement
 
 | Concern | Operational expectation |

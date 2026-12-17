@@ -10,6 +10,8 @@ Product type checks also reject unused locals and parameters. The compiler does 
 
 The foundation tests deliberately exercise invalid dependency edges, comment syntax and exceptions, handbook links, and instruction discovery. A product workspace must define an executable test command. Deployables must also build. Begin with at least one meaningful acceptance or contract test. A missing script, failing test or build failure must stop integration. The hosted job also runs `npm audit --audit-level=high`. Record lower-severity findings and evaluate exposure.
 
+The documentation suite checks literal `npm run <name>` references against nonempty root scripts in AGENTS.md, README, getting-started instructions, immediate AI guides, the architecture guide and repository skills. Workspace/prefix-qualified commands belong to their declared project context. Historical records and product command execution retain their own verification evidence. Keep this check's scope aligned when adding a new active guide.
+
 ## Required when the capability exists
 
 | Trigger | Evidence to produce | Remaining judgment |

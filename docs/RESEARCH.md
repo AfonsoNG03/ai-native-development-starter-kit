@@ -32,13 +32,13 @@ Biome supplies formatting and lint, TypeScript checks contracts, dependency-crui
 
 Revisit the defaults after a toolchain, model, SDK or trust-policy change. Select current compatible runtime versions at product bootstrap and validate the actual lockfile and targets. Conference and production case studies establish plausible techniques. Product-level productivity, accessibility and release safety still need evidence from the generated product.
 
-## December 17, 2026 maintenance
+## Tool compatibility
 
-The Node pin moved to the 24.24.0 security release. Compatible parser, formatter, import-analyzer and Node type updates passed the foundation suite. TypeScript 7.0.2 failed the existing negative import fixture because the analyzer does not support its compiler API. Version 6.0.3 remains the tested baseline. This is a demonstrated compatibility decision, with a Dependabot exclusion for the 7.0 range. [Node release](https://nodejs.org/en/blog/release/v24.24.0) · [Validation](VALIDATION.md)
+TypeScript 7.0.2 failed the existing negative import fixture because dependency-cruiser 18.9.1 does not support its compiler API. Version 6.0.3 remains the tested baseline, with a Dependabot exclusion for the 7.0 range. Revisit that exclusion when a supported stable combination passes the same fixtures. Runtime security releases and package advisories need separate checks. [Node security release](https://nodejs.org/en/blog/release/v24.24.0) · [Validation](VALIDATION.md)
 
-Codex CLI 0.178.0 was installed and exercised in a read-only discovery/resume smoke test. Current documentation continues to recommend concise AGENTS.md guidance and progressive skills. The kit adds a small architecture-audit skill and an inactive hook example, with a [fixed-task evaluation protocol](ai/AGENT_EVALUATION.md). Feature and bug productivity comparisons still require actual product task runs. [Codex changelog](https://learn.chatgpt.com/docs/changelog) · [Skills](https://learn.chatgpt.com/docs/build-skills) · [Hooks](https://learn.chatgpt.com/docs/hooks)
+Evaluate client changes with the [fixed-task protocol](ai/AGENT_EVALUATION.md), including instruction discovery and task resumption. Feature and bug productivity comparisons require actual product task runs. Keep optional skills and hooks aligned with the capabilities of the tested client. [Codex changelog](https://learn.chatgpt.com/docs/changelog) · [Skills](https://learn.chatgpt.com/docs/build-skills) · [Hooks](https://learn.chatgpt.com/docs/hooks)
 
-## Additional master-prompt research
+## Further architecture and agent research
 
 Reviewed on December 17, 2026 using organizer reading editions, timestamped slide notes and transcripts, plus author-maintained references. Machine transcripts can misrecognize names and code. These are engineering interpretations of the inspected material. Raw video playback and a device demonstration were not performed.
 
@@ -58,16 +58,9 @@ Reviewed on December 17, 2026 using organizer reading editions, timestamped slid
 
 The implementation uses the existing locked foundation tools. React effects guidance informs asynchronous UI ownership, Playwright describes browser verification, and WCAG defines accessibility criteria. OpenAPI and openapi-typescript show why schema and generator compatibility must be selected together. Expo documents workspace behavior. Vitest and ESLint are product candidates when their capabilities fill an actual gap. These references validate selection criteria without installing product frameworks. [React](https://react.dev/learn/you-might-not-need-an-effect) · [Playwright](https://playwright.dev/docs/best-practices) · [WCAG](https://www.w3.org/TR/WCAG22/) · [OpenAPI](https://spec.openapis.org/oas/latest.html) · [Generator](https://openapi-ts.dev/introduction) · [Expo](https://docs.expo.dev/guides/monorepos/) · [Vitest](https://vitest.dev/guide/) · [ESLint](https://eslint.org/docs/latest/use/configure/configuration-files)
 
-## Targeted guidance review
+## Instruction and design-context research
 
 Reviewed on December 17, 2026. GitNation's four supplied pages currently restrict recording access and have no published transcripts. Shoja's, De Ruwe's and Chmal's descriptions state their proposed lessons. Neto's page establishes the title and speaker but supplies little substantive material. The supplied Meppiel YouTube recording was inaccessible through the web reader. The event publisher's talk outline and companion interview provide corroborating material. These inputs are practitioner descriptions and proposals. They supply no controlled study establishing a productivity improvement for this kit.
-
-| Concept | Existing coverage | Identified gap | Action, benefit and maintenance cost |
-| --- | --- | --- | --- |
-| Agent documentation reliability | Local inline-link checks, instruction budgets, scaffold and adoption fixtures | Active guide references were not checked against root script names | Add one check to the existing documentation suite with a temporary-repository negative test. Detect deleted or empty scripts before integration. Maintain the small set of active guide paths. |
-| Agent-friendly architecture | Feature ownership, public interfaces, domain isolation, import cycles, strict types and negative graph fixtures | No additional structural gap established by the available material | Retain the current architecture and controls. Additional layers have no demonstrated benefit here. |
-| Versioning and reuse | Git revisions, kit version, SOURCE.json hashes, conservative update conflicts and project adoption record | Ownership and the location of project deviations were implicit | Clarify reusable defaults versus host-owned decisions in the existing adoption guide. Cost is a short paragraph and normal Git review. |
-| UI consistency and verification | Tokens, platform-specific presentation, accessibility, runtime/visual checks and user observation | A feature brief did not explicitly identify its accepted design reference | Add a short pre-implementation design-context record to the UX guide. Reuse the current brief and product patterns. |
 
 Shoja describes an audit finding inaccurate styling and test guidance, supporting an executable consistency check. De Ruwe describes shared composable configuration packages and APM. Meppiel discusses versioned factory inputs and traceable verification in enterprise settings. Git and the current source manifest already provide the identity needed by this kit. Chmal's description reports drift despite a design system and proposes richer shared context and visual checks. Recording a product's accepted reference is the proportionate addition here.
 
@@ -75,4 +68,4 @@ Shoja describes an audit finding inaccurate styling and test guidance, supportin
 
 [Meppiel event-publisher outline](https://tessl.io/registry/ainativedev/aidevcon-2026-nyc/files/skills/talk-meppiel-versioned-agent-contracts/references/outline.md) · [Companion interview and transcript](https://www.buzzsprout.com/2375985/episodes/20110195-your-software-factory-needs-a-bill-of-materials-daniel-meppiel)
 
-The three selected changes use existing files and tools. Configuration distribution services, APM, signed execution receipts and design-tool infrastructure require a concrete adoption problem and separate evidence before evaluation. Source prose can still contradict behavior even when its script names and file links are valid. Continue the existing task-based evaluations and fresh review for those semantic questions.
+Configuration distribution services, APM, signed execution receipts and design-tool infrastructure require a concrete adoption problem and separate evidence before evaluation. Source prose can still contradict behavior even when its script names and file links are valid. Continue the existing task-based evaluations and fresh review for those semantic questions.

@@ -13,65 +13,19 @@ These are design walkthroughs through the five bootstrap phases. They exercise t
 
 Each scenario starts from the same root package and creates only its selected workspaces. Bootstrap requests a verifiable outcome, a trust decision and a conditional check before adding each capability. A workspace is an ownership convention. It does not require another platform or shared package.
 
-## Verification evidence
+## Foundation verification
 
-Local verification on Windows x64 used Node 24.19.0 and npm 12.0.2 on November 19, 2026.
+Recorded on December 17, 2026 with Node 24.24.0 and npm 12.0.2 on Windows. The root gate is `npm run check`. It covers the following checks and currently contains 14 tests.
 
-| Check | Observed outcome |
+| Check | Evidence |
 | --- | --- |
-| `npm ci --ignore-scripts --offline --no-audit --no-fund` | Installed successfully using the local npm cache. The root has five direct development dependencies and zero runtime dependencies. |
-| `npm run check` | Biome, comment checks, strict tooling type checks and the import graph passed. All eight foundation tests passed. The empty starter correctly reported zero product workspaces. |
-| Import graph and parser fixtures | Eight forbidden edge types detected, legal public and internal usage accepted. The JS/TS parser detected real comments, preserved lookalike literals and JSX text, and scoped exceptions by file and exact text. Malformed source produced an error. |
-| Workspace fixture in `npm test` | An isolated temporary workspace ran its test and build. A type error, failing product test, missing test/build scripts and a failing build returned nonzero. |
-| `npm ls --depth=0` and `npm audit --audit-level=high` | Installed direct dependencies matched the manifest. The online advisory check returned zero known vulnerabilities at the time of execution. |
-| Distribution and language review | Reviewed owned sources, tests, manifests, configuration, Markdown and packaged paths for prior domain assumptions, obsolete platform dependencies and leftover non-English material. English prose quality remains a review responsibility. |
-| Extracted ZIP | Installed 52 packages from the locked tree using the local cache in a clean temporary directory. The full root gate passed again. `npm run feature -- distribution-smoke` created a byte-identical copy of the brief template and refused a second creation with the same name. |
+| Formatting, lint and types | Biome, strict tooling TypeScript and discovered product type checks pass. Product fixtures reject invalid types, unused locals and unused parameters. |
+| Import boundaries | The resolved graph passes for the kit. Negative fixtures reject cycles, unresolved imports, app/package leakage and top-level or feature-local domain coupling. Pure internal reuse remains valid. |
+| Comment policy | Syntax-aware fixtures reject actual comments, preserve lookalike literals and scope technical exceptions to the named file and text. |
+| Documentation | Active root npm references exist, local inline links resolve and instruction budgets pass. A temporary repository demonstrates detection of missing and empty scripts. |
+| Product gate | Temporary workspaces run tests and builds. Missing commands and failing type, test or build checks return nonzero. |
+| Existing-project adoption | Preview, apply, repeat and conflict fixtures preserve host content and project decisions. Installed license, source hashes and portable links are checked. A host-native boundary rejects a deliberately invalid import. |
 
-The walkthroughs are architectural decisions. No generated application, hosted GitHub Actions run, production deployment or device session was used as evidence. CI branch protection and required reviews must be configured on the eventual host. Automated comment enforcement covers JS/TS syntax, including JSX/TSX. Other source languages require manual review or a parser-specific check once selected. [Verification matrix](ai/VERIFICATION.md)
+Windows/Linux CI and CodeQL run through the existing GitHub workflows. Associate hosted evidence with the candidate commit and its PR. Historical runs, release checks and completed delivery briefs remain available in Git history and GitHub Actions.
 
-## Existing-project adoption
-
-On November 20, 2026, the full `npm run check` passed on Windows x64 with Node 24.19.0 and npm 12.0.2. Biome, the comment policy, TypeScript and the dependency graph all passed. All 12 tests passed, including four adoption tests.
-
-| Scenario | Observed result |
-| --- | --- |
-| Install in a flat project with its own source tree, lockfile, instructions and CI | Preview listed planned changes. Apply preserved the existing files and instruction text, including its BOM and line endings. The host's behavior check passed before and after installation. A second apply preserved a locally edited adoption record. |
-| Discover the installed handbook | A new root instruction file and an existing active override both linked the adoption record. The fixture resolved local Markdown links in the installed handbook. |
-| Encounter an occupied or linked destination | A different local handbook file caused preflight to stop before copying files. A linked destination was refused and the external directory stayed empty. |
-| Adapt a real enforcement tool to the host layout | The analyzer accepted an import from `src/ui` to `src/core`. A change importing UI into core failed with the expected rule name. The fixture used the kit's analyzer installation. |
-
-These runs used temporary repositories. Each adopting team still needs to exercise its actual product, review local policy conflicts and verify required jobs on its CI provider. [Adoption workflow](ai/EXISTING_PROJECT.md)
-
-## December 17 maintenance
-
-The local release candidate uses checksum-verified Node 24.24.0 and npm 12.0.2 on Windows. A clean `npm ci --ignore-scripts` installed the locked tree and reported zero known vulnerabilities. The full root gate passed with Babel parser 8.1.8, Biome 2.6.11, dependency-cruiser 18.9.1, Node 24 types 24.19.5 and TypeScript 6.0.3. Adoption fixtures verify source hashes, license retention, unchanged repeated application and stale-manifest refusal.
-
-An attempted TypeScript 7.0.2 upgrade caused an unsupported-compiler diagnostic and failed the existing negative import fixture. Retaining 6.0.3 restored detection. The failure was recorded before choosing the compatible version.
-
-Codex CLI 0.178.0 starts successfully. An initial read-only non-interactive turn received the root instructions, but its file reads failed because human approval was unavailable. A resumed read-only turn using automatic approval review successfully read the manifest. The model was asked only to report its scope and configuration. This smoke test supplies no feature-implementation or productivity result.
-
-The architecture-audit skill passed the bundled skill validator. Workflow YAML and the inactive hook example parsed successfully. Live hook trust and event execution remain client-specific setup checks described in the [evaluation protocol](ai/AGENT_EVALUATION.md). The browser feature and stale-response tasks require a selected product fixture.
-
-The maintenance candidate passed the full foundation gate on GitHub's ubuntu-24.04 and windows-2025 runners, along with CodeQL analysis. Main protection requires PRs, resolved conversations, and the verify/codeql checks, including for administrators. Zero external approvals are required for this single-maintainer repository. Dependabot automated security fixes are enabled.
-
-A temporary PR introduced one string-to-number assignment error. Both platform gates failed with TS2322, the aggregate verify job failed, and GitHub reported mergeStateStatus BLOCKED. The PR was closed without merging and its remote branch removed. [Blocked negative test](https://github.com/AfonsoNG03/ai-native-development-starter-kit/pull/2) · [Maintenance PR](https://github.com/AfonsoNG03/ai-native-development-starter-kit/pull/1)
-
-The 47-file ZIP was extracted into a clean temporary directory. Node 24.24.0 and npm 12.0.2 installed its locked dependencies and passed all 12 tests and the complete gate. The extracted installer passed preview, application, repeated application, license retention and source-hash validation.
-
-## Master-prompt integration
-
-The local v0.4.0 candidate retains the same locked tool versions and adds conditional engineering guidance. Two regression examples failed before their fixes. The graph accepted a feature-local domain-to-UI import, and product type checking accepted an unused local. The corrected graph rejects feature-local presentation and adapter imports while accepting pure reuse. Root product type checks now reject unused locals and parameters even when the fixture disables those options.
-
-`npm run check` passed on Windows using Node 24.24.0 and npm 12.0.2. All 12 foundation tests passed, including the expanded negative cases. The comment policy, strict types, graph and instruction/link checks passed. Adoption tests resolved the new guide links and verified their installed content hashes and safe repeated application.
-
-The four architecture walkthroughs above were reassessed. Web-only still starts with one client and local retention. Mobile still selects native storage and actual target verification. Cross-platform shares money rules/contracts while preserving UI ownership. SaaS still introduces server-side tenant authorization and durable data only for its stated requirements.
-
-Four isolated `node tooling/new-feature.mjs <scenario>` smoke runs generated byte-identical copies of the revised brief and rejected duplicate names. They exercised brief scaffolding, without implementing the four applications. New product APIs, model features, browser journeys and native flows have design/verification guidance only. This candidate has local verification. Earlier hosted results refer to the December maintenance release.
-
-The local 50-file archive was extracted and installed with the locked dependencies. The complete root gate and all 12 tests passed there. The extracted installer passed preview, application, repeated application, license retention and all installed source-hash checks at version 0.4.0. No new runtime or development dependencies were added for this integration.
-
-## Targeted guidance review
-
-On December 17, 2026, `npm run check` passed locally on Windows with Node 24.24.0 and npm 12.0.2. All 14 tests passed. The added documentation check ran against active guides and root script definitions. Its isolated temporary repository rejected missing and empty scripts, accepted valid commands and a workspace-qualified example, and rejected an attempt to hide a missing root script behind forwarded arguments.
-
-The test inspects literal command references. Execution behavior, documentation semantics and product-specific commands retain their existing runtime and review checks. Local links, instruction budgets, architecture and adoption fixtures also passed. This change uses the existing dependencies and CI entry point.
+The starter has no product runtime. Browser journeys, native execution, API contracts and model behavior need evidence from the selected application and environment. The four scenarios above are architectural walkthroughs. Use the [verification matrix](ai/VERIFICATION.md) for conditional checks and the [agent evaluation protocol](ai/AGENT_EVALUATION.md) for model/workflow comparisons.

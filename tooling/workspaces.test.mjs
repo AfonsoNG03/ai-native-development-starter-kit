@@ -46,7 +46,15 @@ test("the product gate activates for a new workspace and propagates type, test a
   await manifest(scripts);
   await writeFile(
     join(app, "tsconfig.json"),
-    JSON.stringify({ compilerOptions: { types: [], target: "ES2022" }, include: ["src.ts"] }),
+    JSON.stringify({
+      compilerOptions: {
+        types: [],
+        target: "ES2022",
+        noUnusedLocals: false,
+        noUnusedParameters: false,
+      },
+      include: ["src.ts"],
+    }),
   );
   await writeFile(join(app, "src.ts"), "export const value: number = 1;");
   await writeFile(
@@ -55,6 +63,18 @@ test("the product gate activates for a new workspace and propagates type, test a
   );
   const types = execute("types");
   assert.equal(types.code, 0, types.log);
+  await writeFile(join(app, "src.ts"), "const unusedValue = 1; export const value: number = 1;");
+  const unused = execute("types");
+  assert.notEqual(unused.code, 0, unused.log);
+  assert.match(unused.log, /unusedValue/);
+  await writeFile(
+    join(app, "src.ts"),
+    "export function read(unusedParameter: number) { return 1; }",
+  );
+  const unusedParameter = execute("types");
+  assert.notEqual(unusedParameter.code, 0, unusedParameter.log);
+  assert.match(unusedParameter.log, /unusedParameter/);
+  await writeFile(join(app, "src.ts"), "export const value: number = 1;");
   const verified = execute("verify");
   assert.equal(verified.code, 0, verified.log);
   assert.equal(await readFile(join(app, "build-ran"), "utf8"), "yes");

@@ -6,6 +6,8 @@ In an adopted repository, use the host commands and gate status recorded during 
 
 Run `npm run check` at the repository root. It runs Biome, the source-comment parser, strict TypeScript checks, the import graph, the foundation tests and discovered workspace checks. Run individual gates with `npm run lint`, `npm run comments`, `npm run typecheck`, `npm run architecture`, `npm test` and `npm run check:products`. `npm run format` applies formatting and safe fixes; review its diff.
 
+Product type checks also reject unused locals and parameters. The compiler does not establish whether an exported API or a file has real consumers. Audit those consumers before removing code.
+
 The foundation tests deliberately exercise invalid dependency edges, comment syntax and exceptions, handbook links, and instruction discovery. A product workspace must define an executable test command. Deployables must also build. Begin with at least one meaningful acceptance or contract test. A missing script, failing test or build failure must stop integration. The hosted job also runs `npm audit --audit-level=high`. Record lower-severity findings and evaluate exposure.
 
 ## Required when the capability exists
@@ -22,6 +24,8 @@ The foundation tests deliberately exercise invalid dependency edges, comment syn
 | CI, dependencies or release policy | Review the permission and lockfile diff, run negative checks and verify the published artifact in its intended environment when authorized. | Least privilege and acceptable residual risk. |
 
 Add conditional checks to CI when their supporting runtime becomes part of the product. Keep quick checks reproducible locally. A web screenshot at phone width verifies the responsive web UI. Device execution provides the evidence for native behavior. Capture the environment and first causal error when a check cannot run. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots) · [React Native testing](https://reactnative.dev/docs/testing-overview) · [Maestro](https://docs.maestro.dev/)
+
+Use the [UI/UX checklist](FRONTEND_UX.md) for runtime errors, accessibility, visual states and user observation. For large input spaces, property tests or fuzzing can check invariants such as serialization round trips. For a replacement implementation, differential tests compare identical cases against an independent trusted path. Keep fixed examples for intended semantics and preserve failing seeds.
 
 ## Independent evidence and review
 

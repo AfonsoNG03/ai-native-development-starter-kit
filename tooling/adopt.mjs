@@ -21,6 +21,8 @@ const handbook = [
   "LICENSE",
   ".agents/skills/audit-architecture/SKILL.md",
   "docs/ai/AGENT_EVALUATION.md",
+  "docs/ai/FRONTEND_UX.md",
+  "docs/architecture/AI_FEATURES.md",
   "docs/examples/hooks.json.example",
   "docs/ai/EXISTING_PROJECT.md",
   "docs/ai/PROJECT_BOOTSTRAP.md",

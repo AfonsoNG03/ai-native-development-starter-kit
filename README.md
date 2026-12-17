@@ -48,6 +48,8 @@ English internal engineering content, product judgment, accessibility review and
 
 Use the [evaluation protocol](docs/ai/AGENT_EVALUATION.md) to compare changes to models or agent workflows with fixed tasks and recorded evidence.
 
+For product implementation consult the [UI/UX verification guide](docs/ai/FRONTEND_UX.md) and, when needed, the [AI capability design](docs/architecture/AI_FEATURES.md). The [integration record](docs/work/master-prompt-integration.md) maps the master-prompt requirements to actual controls and conditional guidance.
+
 ## License
 
 The kit is available under the [MIT license](LICENSE). Adoption retains the notice inside .engineering-kit.

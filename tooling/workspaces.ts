@@ -37,6 +37,8 @@ switch (mode) {
         "--strict",
         "--noUncheckedIndexedAccess",
         "--exactOptionalPropertyTypes",
+        "--noUnusedLocals",
+        "--noUnusedParameters",
         "--noEmit",
       ]);
     }

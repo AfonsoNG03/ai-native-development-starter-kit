@@ -21,6 +21,10 @@ test("rejects known illegal dependencies and accepts the public entry point", as
     "packages/common/src/domain/rule.ts": `import "../adapters/io";`,
     "packages/common/src/adapters/io.ts": `export {};`,
     "packages/other/src/index.ts": `import "../../common/src/private";`,
+    "apps/web/src/features/c/domain/rule.ts": `import "../ui/view"; import "../adapters/io"; import "./value";`,
+    "apps/web/src/features/c/domain/value.ts": `export const value = 1;`,
+    "apps/web/src/features/c/ui/view.ts": `export {};`,
+    "apps/web/src/features/c/adapters/io.ts": `export {};`,
   };
   for (const [name, source] of Object.entries(files)) {
     const path = join(root, name);
@@ -59,9 +63,33 @@ test("rejects known illegal dependencies and accepts the public entry point", as
     "use-public-entry-between-packages",
     "use-public-package-entry",
     "compose-sibling-features-in-app",
+    "keep-feature-domain-independent-of-presentation",
   ]) {
     assert.ok(names.has(name), `Expected the fixture to trigger ${name}`);
   }
+  assert.deepEqual(
+    summary.violations
+      .filter(({ rule }) => rule.name === "keep-feature-domain-independent-of-presentation")
+      .map(({ to }) => to)
+      .sort(),
+    ["apps/web/src/features/c/adapters/io.ts", "apps/web/src/features/c/ui/view.ts"],
+  );
+  const featureDomain = modules.find(
+    ({ source }) => source === "apps/web/src/features/c/domain/rule.ts",
+  );
+  assert.ok(
+    featureDomain?.dependencies.some(
+      ({ resolved }) => resolved === "apps/web/src/features/c/domain/value.ts",
+    ),
+  );
+  assert.ok(
+    !summary.violations.some(
+      ({ from, to }) =>
+        from === "apps/web/src/features/c/domain/rule.ts" &&
+        to === "apps/web/src/features/c/domain/value.ts",
+    ),
+    "A feature domain may reuse its own pure module.",
+  );
   assert.ok(
     !summary.violations.some(
       ({ from, to, rule }) =>

@@ -51,6 +51,8 @@ Complete the adoption record with the project map, verified commands, active/adv
 
 ## Reapply, update or roll back
 
+The starter's Git history owns reusable engineering defaults. The adopting project's maintainer owns its ADOPTION.md, active checks and product-specific decisions. Keep local deviations and their rationale in that record or the host's scoped instructions. When changing a copied standard, record its upstream version, local owner and the reason it needs different behavior. Compare that change explicitly at the next upgrade. Propose a generally useful correction upstream through the normal reviewed Git workflow when authorized.
+
 New installations include SOURCE.json with the kit version, upstream repository and SHA-256 hashes of installed library files. Hashes normalize CRLF to LF and then encode UTF-8. ADOPTION.md remains project-owned and is excluded from that immutable manifest. The kit license is retained under .engineering-kit/LICENSE, alongside the copied handbook.
 
 When upgrading an older adoption, compare its handbook and reference files against the target release first. Merge the reviewed changes deliberately. Then remove the old SOURCE.json after preserving its revision in the project's change history and preview the installer to regenerate it. Installation stops on differing library content or a stale source manifest. For installations predating provenance, compare against the original release before recording the new version. Review license additions as part of the update.

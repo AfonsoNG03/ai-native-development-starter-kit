@@ -19,6 +19,7 @@ Apply the [decision guide](../architecture/ARCHITECTURE.md). For each proposed c
 | Both web and mobile | Compare a universal app with distinct presentation layers. Share only rules or contracts that need common semantics. |
 | Server-owned data, secrets or cross-user actions | Add a server or suitable managed service with an explicit trust boundary. Add identity, durable storage and access checks as required. |
 | Requirements already covered by an existing module | Extend its public boundary. Add a workspace only for a genuinely separate deployable or shared responsibility. |
+| Model-generated output or model-selected actions | Define a deterministic baseline and evaluate the [optional AI capability boundaries](../architecture/AI_FEATURES.md). |
 
 ## 3. Leave an executable plan
 
@@ -37,3 +38,5 @@ For a substantial product run `npm run feature -- initial-product` or update the
 Run `npm run check`. It discovers workspaces and checks types and imports, runs every workspace's tests and builds its deployables. Then execute the conditional checks in the [verification matrix](VERIFICATION.md). Start the app through the documented command and exercise the primary path and a failure. Record the actual runtime, build, inputs and result.
 
 Compare the diff with the original brief, review dependencies and permission changes, and seek independent review proportional to risk. Deliver run instructions, criteria covered, commands and outcomes, manual steps, unresolved checks and their impact. Keep the handoff in the brief. [Four worked architecture decisions](../VALIDATION.md)
+
+For rendered interfaces, apply the [UI/UX verification guide](FRONTEND_UX.md) and retain evidence of both interaction and recovery.

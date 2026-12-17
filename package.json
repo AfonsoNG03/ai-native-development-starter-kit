@@ -1,6 +1,6 @@
 {
   "name": "ai-native-engineering-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "description": "Domain-independent engineering standards and quality checks for agent-assisted TypeScript projects",
   "private": true,

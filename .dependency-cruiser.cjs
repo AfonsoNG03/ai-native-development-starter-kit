@@ -24,7 +24,19 @@ module.exports = {
       severity: "error",
       from: { path: "^(apps|packages)/[^/]+/src/domain/" },
       to: {
-        path: "^(apps|packages)/[^/]+/src/(adapters|features|infrastructure|ui)/|(^|/)node_modules/(react|react-dom|react-native|expo)(/|$)",
+        path: "^(apps|packages)/[^/]+/src/(adapters|features|infrastructure|ui|components|hooks|screens)/|(^|/)node_modules/(react|react-dom|react-native|expo)(/|$)",
+      },
+    },
+    {
+      name: "keep-feature-domain-independent-of-presentation",
+      severity: "error",
+      from: { path: "^(apps|packages)/[^/]+/src/features/[^/]+/domain/" },
+      to: {
+        path: [
+          "^(apps|packages)/[^/]+/src/(adapters|infrastructure|ui|components|hooks|screens)/",
+          "^(apps|packages)/[^/]+/src/features/[^/]+/(adapters|infrastructure|ui|components|hooks|screens)/",
+          "(^|/)node_modules/(react|react-dom|react-native|expo)(/|$)",
+        ],
       },
     },
     {

@@ -27,3 +27,15 @@ In the work brief, record branch/commit, relevant uncommitted work, last command
 When a mistake recurs, find a real example. Prefer an API that rules it out, then a test or static rule with a clear remedy. Keep prose for decisions requiring judgment. Retire stale examples and duplicate instructions. Re-run representative tasks after changing the agent model or harness and compare acceptance rate, human review time, regressions and cost. The documentation tests check local inline links and keep the root guidance within 4 KiB and immediate workspace instructions within 2 KiB.
 
 Use the [fixed-task evaluation protocol](AGENT_EVALUATION.md) to preserve the input commit and acceptance examples across comparisons.
+
+## Independent review
+
+Trace correctness and compatibility through the public entry points. Check authorization and data ownership, retries and races, performance evidence, accessibility, module direction and missing failure cases. Inspect changes to test expectations and generated files against the original acceptance criteria. Report confirmed findings by severity with path, impact and reproduction. Label a suspected problem as a question until evidence supports it. Record self-review, fresh-context review and human approval separately.
+
+## Parallel work when justified
+
+Use parallel agents only when independent tasks and available tools justify the coordination cost. Give each worker a bounded task, base commit, owned paths, acceptance examples, budget and return condition. Prefer separate branches/worktrees. Assign one integrator for shared contracts, dependency installation, lockfile changes and external effects.
+
+Each handoff records its source revision, changed paths or commit, verified commands, unresolved work and any effect receipts. Revalidate claims against the actual candidate. A timeout leaves the worker's outcome unknown until its state is checked. Before retrying an external action, query its identity and recorded result. Use API idempotency when available. Resolve conflicting changes with affected consumers, integrate one candidate at a time and rerun the complete relevant gate.
+
+If workers share a directory, the integrator must serialize overlapping edits and installations. Communicated ownership is a coordination convention. Filesystem isolation and actual tool permissions provide the technical controls. Recover partial work from its diff and last verified result.

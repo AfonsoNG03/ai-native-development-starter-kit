@@ -11,9 +11,17 @@ Who needs which outcome? State the supported targets, user-facing locale, curren
 | AC1 | Initial state | Primary action | Observable outcome | Public-path test or observation |
 | AC2 | Failure, boundary or older state | Action | Expected recovery or refusal | Negative test |
 
-## Plan and risks
+## Technical design
 
-List workspaces and technology choices, data/state ownership, feature boundaries and trust assumptions. For each vertical slice give the affected consumers, acceptance ID, test and stopping point. For durable data or contracts cover compatibility, interrupted operation and recovery. Link consequential decisions to ADRs.
+Name affected modules, consumers, public contracts, data/state ownership and trust boundaries. Compare the smallest suitable design with a relevant alternative. Link consequential decisions to ADRs. For durable data cover compatibility, partial operation and recovery.
+
+## Implementation plan
+
+For each vertical slice list affected files or entry points, acceptance IDs, dependencies and a usable stopping point. Record scope changes against the original examples.
+
+## Verification plan
+
+Map acceptance IDs to actual commands and environments. Include failure cases and the applicable security, accessibility, performance and user-experience evidence. Identify unavailable services or devices and the owner of the remaining check.
 
 ## Handoff and delivery
 

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   copyFile,
   glob,
@@ -79,12 +80,37 @@ test("previews and adopts a flat project, preserving host files, instructions an
 
   const record = ".engineering-kit/ADOPTION.md";
   assert.match(await readFile(join(root, record), "utf8"), /yarn\.lock/);
+  const manifestPath = join(root, ".engineering-kit/SOURCE.json");
+  const provenance = await readFile(manifestPath, "utf8");
+  const manifest = JSON.parse(provenance);
+  const release = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(manifest.kitVersion, release.version);
+  for (const [name, expected] of Object.entries(manifest.files)) {
+    const body = await readFile(join(root, name), "utf8");
+    assert.equal(
+      createHash("sha256").update(body.replaceAll("\r\n", "\n")).digest("hex"),
+      expected,
+    );
+  }
+  assert.equal(
+    await readFile(join(root, ".engineering-kit/LICENSE"), "utf8"),
+    await readFile(new URL("../LICENSE", import.meta.url), "utf8"),
+  );
   await put(root, record, "# Team decision\nRun yarn test.\n");
   const again = node(root, installer, "--apply", root);
   assert.equal(again.code, 0, again.log);
   assert.match(again.log, /Already adopted/);
   assert.equal(await readFile(join(root, record), "utf8"), "# Team decision\nRun yarn test.\n");
   assert.equal(await readFile(join(root, "AGENTS.md"), "utf8"), merged);
+  assert.equal(await readFile(manifestPath, "utf8"), provenance);
+  const stale = JSON.parse(provenance);
+  stale.kitVersion = "0.0.0";
+  await writeFile(manifestPath, JSON.stringify(stale));
+  const conflict = node(root, installer, root, "--apply");
+  assert.notEqual(conflict.code, 0);
+  assert.match(conflict.log, /Source manifest differs/);
+  assert.equal(await readFile(join(root, record), "utf8"), "# Team decision\nRun yarn test.\n");
+  await writeFile(manifestPath, provenance);
 
   let pages = 0;
   for await (const file of glob(".engineering-kit/**/*.md", { cwd: root })) {

@@ -51,6 +51,10 @@ Complete the adoption record with the project map, verified commands, active/adv
 
 ## Reapply, update or roll back
 
+New installations include SOURCE.json with the kit version, upstream repository and SHA-256 hashes of installed library files. Hashes normalize CRLF to LF and then encode UTF-8. ADOPTION.md remains project-owned and is excluded from that immutable manifest. The kit license is retained under .engineering-kit/LICENSE, alongside the copied handbook.
+
+When upgrading an older adoption, compare its handbook and reference files against the target release first. Merge the reviewed changes deliberately. Then remove the old SOURCE.json after preserving its revision in the project's change history and preview the installer to regenerate it. Installation stops on differing library content or a stale source manifest. For installations predating provenance, compare against the original release before recording the new version. Review license additions as part of the update.
+
 Repeat the preview to inspect subsequent changes. Identical library files are reused and the project-owned record is preserved. A conflicting library file stops installation before planned changes are written. Compare it with the corresponding starter source and merge deliberately. Link local variations from the adoption record when the team wants to keep the reusable handbook pristine. If the installer was interrupted, retry after confirming no other install is running; an abandoned `.engineering-kit/.adopt.lock` can be removed after that check.
 
 Keep the documentation installation and active guardrail changes in separately reviewable commits. To undo adoption, revert the relevant commits, preserving pre-existing instructions and later project decisions. Review required branch checks before reverting a live workflow.

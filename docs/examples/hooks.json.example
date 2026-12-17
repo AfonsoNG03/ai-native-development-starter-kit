@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node tooling/comments.ts",
+            "timeout": 15,
+            "statusMessage": "Checking source comments"
+          }
+        ]
+      }
+    ]
+  }
+}

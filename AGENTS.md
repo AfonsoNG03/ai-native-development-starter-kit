@@ -8,6 +8,7 @@ For a new application, start with [project bootstrap](docs/ai/PROJECT_BOOTSTRAP.
 - Select platforms, runtime dependencies and data services from demonstrated requirements. Create only the workspaces needed. Keep this file, engineering guides, quality scripts and CI in force as product code is added. Consult [architecture](docs/architecture/ARCHITECTURE.md) when a boundary or dependency changes.
 - Choose reversible defaults and state assumptions. Ask when a decision materially changes user rights, data loss risk, cost or the promised behavior. Require authorization for external effects under [security](docs/ai/SECURITY.md).
 - Define observable outcomes and a failure case. Use a versioned brief for substantial features, migrations and cross-session work. Keep a handoff with the last verified state and next action.
+- Extend the owning guide before adding Markdown. Give durable guidance a navigation link. Keep only active or blocked work briefs. Put temporary reports and helper scripts in the OS temporary directory, and clean task artifacts before delivery.
 - Run `npm run check` from the root. Add the product-specific checks in [verification](docs/ai/VERIFICATION.md) as capabilities appear. Diagnose failed checks before changing expected results or policy.
 - Review the complete diff, including tests, snapshots, permissions and lockfile. Report criteria covered, commands and outcomes, what still needs independent or human review, and instructions to run the product.
 

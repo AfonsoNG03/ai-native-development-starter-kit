@@ -15,14 +15,14 @@ Each scenario starts from the same root package and creates only its selected wo
 
 ## Foundation verification
 
-Recorded on December 17, 2026 with Node 24.24.0 and npm 12.0.2 on Windows. The root gate is `npm run check`. It covers the following checks and currently contains 14 tests.
+Recorded on December 17, 2026 with Node 24.24.0 and npm 12.0.2 on Windows. The root gate is `npm run check`. It covers the following checks.
 
 | Check | Evidence |
 | --- | --- |
 | Formatting, lint and types | Biome, strict tooling TypeScript and discovered product type checks pass. Product fixtures reject invalid types, unused locals and unused parameters. |
 | Import boundaries | The resolved graph passes for the kit. Negative fixtures reject cycles, unresolved imports, app/package leakage and top-level or feature-local domain coupling. Pure internal reuse remains valid. |
 | Comment policy | Syntax-aware fixtures reject actual comments, preserve lookalike literals and scope technical exceptions to the named file and text. |
-| Documentation | Active root npm references exist, local inline links resolve and instruction budgets pass. A temporary repository demonstrates detection of missing and empty scripts. |
+| Documentation | Active root npm references exist, local inline links resolve and instruction budgets pass. Temporary fixtures reject missing scripts, orphaned handbook pages and completed/unclassified briefs, while accepting reachable guides and active/blocked briefs. |
 | Product gate | Temporary workspaces run tests and builds. Missing commands and failing type, test or build checks return nonzero. |
 | Existing-project adoption | Preview, apply, repeat and conflict fixtures preserve host content and project decisions. Installed license, source hashes and portable links are checked. A host-native boundary rejects a deliberately invalid import. |
 

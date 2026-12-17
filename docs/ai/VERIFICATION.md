@@ -12,6 +12,8 @@ The foundation tests deliberately exercise invalid dependency edges, comment syn
 
 The documentation suite checks literal `npm run <name>` references against nonempty root scripts in AGENTS.md, README, getting-started instructions, immediate AI guides, the architecture guide and repository skills. Workspace/prefix-qualified commands belong to their declared project context. Historical records and product command execution retain their own verification evidence. Keep this check's scope aligned when adding a new active guide.
 
+The same suite follows local links from README, AGENTS.md, getting-started instructions, the PR template, repository skills and workspace instructions. Durable handbook pages must be reachable. Work briefs are temporary roots and must declare an active or blocked Status line. A completed or unclassified brief fails the gate. Human review still determines whether prose duplicates existing guidance, a status is truthful or a linked page is useful. Adopted projects should map these checks to their own guide paths and planning conventions.
+
 ## Required when the capability exists
 
 | Trigger | Evidence to produce | Remaining judgment |

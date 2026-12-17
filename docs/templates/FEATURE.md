@@ -1,5 +1,7 @@
 # Feature or product name
 
+Status: active
+
 ## Intent and scope
 
 Who needs which outcome? State the supported targets, user-facing locale, current behavior, assumptions and exclusions. Name any decisions requiring product or security approval.

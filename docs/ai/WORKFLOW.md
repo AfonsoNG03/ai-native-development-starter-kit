@@ -25,3 +25,5 @@ Each accepted criterion maps to evidence on the candidate. The change fits its a
 In the work brief, record branch/commit, relevant uncommitted work, last command and outcome, open hypothesis and next verifiable action. Link redacted artifacts in CI. A fresh session should reconcile the brief with status, diff and a focused test.
 
 When a mistake recurs, find a real example. Prefer an API that rules it out, then a test or static rule with a clear remedy. Keep prose for decisions requiring judgment. Retire stale examples and duplicate instructions. Re-run representative tasks after changing the agent model or harness and compare acceptance rate, human review time, regressions and cost. The documentation tests check local inline links and keep the root guidance within 4 KiB and immediate workspace instructions within 2 KiB.
+
+Use the [fixed-task evaluation protocol](AGENT_EVALUATION.md) to preserve the input commit and acceptance examples across comparisons.

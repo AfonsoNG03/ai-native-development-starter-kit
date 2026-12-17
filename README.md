@@ -10,7 +10,7 @@ From this kit, preview the installation with `node tooling/adopt.mjs "../existin
 
 ## Start a new project
 
-Install Git, Node **24.19.0**, npm **12.0.2** and the Codex CLI. Replace `<repository-url>` with your copy's Git URL.
+Install Git, Node **24.24.0**, npm **12.0.2** and the Codex CLI. Replace `<repository-url>` with your copy's Git URL.
 
 ```sh
 git clone <repository-url> my-new-project
@@ -45,3 +45,9 @@ English internal engineering content, product judgment, accessibility review and
 - Put deployables under `apps/<name>` and reusable, owned contracts under `packages/<name>` when sharing becomes valuable. The guide covers UI, data, identity, distribution and platform-specific tests. [Architecture](docs/architecture/ARCHITECTURE.md)
 - Record a consequential change as an ADR. When a mistake recurs, improve the API or add a failing test or dependency rule. [ADR template](docs/templates/ADR.md) · [Research behind the kit](docs/RESEARCH.md)
 - See how the same bootstrap handles four different requests and which checks actually ran on the starter. [Scenario walkthroughs and verification](docs/VALIDATION.md)
+
+Use the [evaluation protocol](docs/ai/AGENT_EVALUATION.md) to compare changes to models or agent workflows with fixed tasks and recorded evidence.
+
+## License
+
+The kit is available under the [MIT license](LICENSE). Adoption retains the notice inside .engineering-kit.

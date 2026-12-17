@@ -10,6 +10,7 @@ test("local handbook links resolve to files", async () => {
     "apps/*/AGENTS.md",
     "packages/*/AGENTS.md",
     ".github/*.md",
+    ".agents/skills/*/SKILL.md",
   ];
   for await (const file of glob(patterns)) {
     const source = await readFile(file, "utf8");

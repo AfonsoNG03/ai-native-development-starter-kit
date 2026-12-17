@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   appendFile,
   lstat,
@@ -17,6 +18,10 @@ const namespace = ".engineering-kit";
 const record = `${namespace}/ADOPTION.md`;
 const guide = `${namespace}/docs/ai/EXISTING_PROJECT.md`;
 const handbook = [
+  "LICENSE",
+  ".agents/skills/audit-architecture/SKILL.md",
+  "docs/ai/AGENT_EVALUATION.md",
+  "docs/examples/hooks.json.example",
   "docs/ai/EXISTING_PROJECT.md",
   "docs/ai/PROJECT_BOOTSTRAP.md",
   "docs/ai/WORKFLOW.md",
@@ -43,6 +48,7 @@ const references = [
   "tooling/architecture.test.mjs",
   "package.json",
 ];
+const release = JSON.parse(await readFile(join(starter, "package.json"), "utf8"));
 const pointer = `## Engineering workflow
 
 Use the [project adoption record](${record}) for actual commands, boundaries and active checks. Follow the [adoption workflow](${guide}) during rollout and the [delivery workflow](${namespace}/docs/ai/WORKFLOW.md) for routine changes. Preserve project-specific instructions and resolve conflicts explicitly. Write new internal content in English and keep new application source free of explanatory comments.`;
@@ -109,6 +115,8 @@ async function initialRecord(root) {
 
 This file belongs to the host project. Start with [the adoption workflow](docs/ai/EXISTING_PROJECT.md). Other handbook pages describe starter defaults. Use the verified host equivalents recorded here.
 
+Installed from kit version ${release.version}. [Source manifest](SOURCE.json) records the copied file hashes. Preserve the kit's [MIT license](LICENSE).
+
 ## Initial observations
 
 - Root markers: ${markers.join(", ") || "none of the recognized root markers"}.
@@ -140,11 +148,13 @@ Record the accepted scope, one passing control and one known fault, baseline fin
 
 async function plan(root) {
   const changes = [];
+  const hashes = {};
   for (const source of [...handbook, ...references]) {
     const name = handbook.includes(source)
       ? `${namespace}/${source}`
       : `${namespace}/reference/${source}.example`;
     const original = await readFile(join(starter, source), "utf8");
+    hashes[name] = createHash("sha256").update(original.replaceAll("\r\n", "\n")).digest("hex");
     const existing = await inspect(root, name);
     if (!existing) changes.push({ name, action: "create", data: original });
     else if (
@@ -155,6 +165,23 @@ async function plan(root) {
       );
     }
   }
+  const sourceName = `${namespace}/SOURCE.json`;
+  const sourceManifest = `${JSON.stringify(
+    {
+      kitVersion: release.version,
+      repository: "https://github.com/AfonsoNG03/ai-native-development-starter-kit",
+      hashEncoding: "utf8-lf",
+      files: hashes,
+    },
+    null,
+    2,
+  )}\n`;
+  const existingSource = await inspect(root, sourceName);
+  if (!existingSource) changes.push({ name: sourceName, action: "create", data: sourceManifest });
+  else if (existingSource.toString("utf8").replaceAll("\r\n", "\n") !== sourceManifest)
+    throw new Error(
+      `Source manifest differs: ${sourceName}. Compare the recorded kit version before updating.`,
+    );
   if (!(await inspect(root, record)))
     changes.push({ name: record, action: "create", data: await initialRecord(root) });
   const override = await inspect(root, "AGENTS.override.md");

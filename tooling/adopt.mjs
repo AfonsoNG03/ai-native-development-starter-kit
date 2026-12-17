@@ -48,6 +48,7 @@ const references = [
   "tooling/comment-exceptions.json",
   "tooling/comments.test.mjs",
   "tooling/architecture.test.mjs",
+  "tooling/docs.test.mjs",
   "package.json",
 ];
 const release = JSON.parse(await readFile(join(starter, "package.json"), "utf8"));

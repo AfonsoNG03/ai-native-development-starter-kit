@@ -27,7 +27,7 @@
     "check": "npm run lint && npm run comments && npm run typecheck && npm run architecture && npm test && npm run check:products"
   },
   "devDependencies": {
-    "@babel/parser": "8.1.8",
+    "@babel/parser": "8.1.9",
     "@biomejs/biome": "2.6.11",
     "@types/node": "24.19.5",
     "dependency-cruiser": "18.9.1",
